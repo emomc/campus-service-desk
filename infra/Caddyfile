@@ -1,0 +1,22 @@
+{
+	servers {
+		protocols h1 h2 h3
+	}
+}
+
+{$PUBLIC_DOMAIN:localhost}:9443 {
+	tls internal
+	encode zstd gzip
+
+	@api path /api/* /healthz /readyz
+	handle @api {
+		reverse_proxy api:8080 {
+			flush_interval -1
+		}
+	}
+
+	handle {
+		reverse_proxy web:3000
+	}
+}
+

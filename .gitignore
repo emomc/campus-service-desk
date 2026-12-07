@@ -1,0 +1,8 @@
+.env
+.npm-cache/
+web/node_modules/
+web/.svelte-kit/
+web/build/
+api/target/
+*.log
+
